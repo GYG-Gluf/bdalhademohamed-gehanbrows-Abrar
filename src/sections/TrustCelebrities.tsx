@@ -77,7 +77,10 @@ export function TrustCelebrities() {
       <div className="content-max">
         {/* Header */}
         <div className="text-center">
-          <span className="section-label">{trustContent.label}</span>
+          {/* التعديل هنا: كبرنا جملة "وثقت فينا نجوم التواصل" واديناها اللون الدهبي */}
+          <h2 className="h2-text" style={{ color: "var(--gold)" }}>
+            {trustContent.label}
+          </h2>
           <h2
             className="h1-text mt-3"
             style={{ color: "var(--text-primary)" }}

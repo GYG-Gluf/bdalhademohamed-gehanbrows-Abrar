@@ -1,5 +1,28 @@
+import { useState, useEffect, useRef } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { branchesContent, siteConfig } from "@/content";
+
+// ترتيب النصوص بشكل متناسق عشان تظهر كلها على سطرين وتدي شكل احترافي
+const myBranches = [
+  {
+    city: "الرياض",
+    address: "حي الملقا 📌\nطريق الأمير محمد بن سعد بن عبد العزيز",
+    phone: "0543934454",
+    image: "/images/riyadh.jpg",
+  },
+  {
+    city: "جدة",
+    address: "حي طيبة شارع عبدالرحمن بن حارث 📌\nمقابل كلية جدة العالمية",
+    phone: "0543934454", 
+    image: "/images/jeddah.jpg",
+  },
+  {
+    city: "الخبر",
+    address: "طريق الأمير فيصل بن فهد، العليا 📌\nبمول ستي ووك",
+    phone: "0543934454", 
+    image: "/images/khobar.jpg",
+  },
+];
 
 export function Branches() {
   const headerRef = useScrollReveal<HTMLDivElement>();
@@ -10,21 +33,62 @@ export function Branches() {
     childSelector: ".branch-card",
   });
 
+  // --- برمجة الأوتو سكرول (Auto-scroll) للموبايل ---
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      const el = scrollRef.current;
+      if (el && window.innerWidth < 768) {
+        const isRtl = window.getComputedStyle(el).direction === 'rtl';
+        const cardWidth = el.firstElementChild?.clientWidth || 300;
+        const gap = 20; 
+        const scrollAmount = cardWidth + gap;
+
+        const maxScroll = el.scrollWidth - el.clientWidth;
+        const currentScroll = Math.abs(el.scrollLeft);
+
+        if (currentScroll >= maxScroll - 20) {
+          el.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          el.scrollBy({ left: isRtl ? -scrollAmount : scrollAmount, behavior: 'smooth' });
+        }
+      }
+    }, 2500); 
+
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
   return (
     <section
       id="branches"
       className="section-padding"
       style={{ background: "var(--midnight)" }}
     >
+      <style>{`
+        .hide-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .hide-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
+
       <div className="content-max">
         {/* Header */}
-        <div ref={headerRef} className="text-center">
-          <span className="section-label">{branchesContent.label}</span>
-          <h2 className="h1-text mt-3" style={{ color: "white" }}>
+        <div ref={headerRef} className="text-center px-4">
+          <h2 className="h2-text" style={{ color: "var(--gold)" }}>
+            {branchesContent.label}
+          </h2>
+          <h2 className="h1-text mt-2 md:mt-3" style={{ color: "white" }}>
             {branchesContent.headline}
           </h2>
           <p
-            className="body-text mt-4"
+            className="body-text mt-3 md:mt-4"
             style={{ color: "rgba(255,255,255,0.6)" }}
           >
             {branchesContent.subtext}
@@ -32,58 +96,90 @@ export function Branches() {
         </div>
 
         {/* Branch Cards */}
-        <div
-          ref={cardsRef}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-16 mx-auto"
-          style={{ maxWidth: 800 }}
-        >
-          {siteConfig.branches.map((branch, i) => (
-            <div
-              key={i}
-              className="branch-card text-center py-10 px-8"
-              style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(212, 165, 116, 0.2)",
-                borderRadius: 20,
-              }}
-            >
-              <h3 className="h2-text" style={{ color: "var(--gold)" }}>
-                {branch.city}
-              </h3>
-              <p
-                className="body-text mt-3"
-                style={{ color: "rgba(255,255,255,0.7)" }}
-              >
-                {branch.phone}
-              </p>
-              <a
-                href={`https://wa.me/966${branch.phone}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex mt-5 px-7 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:bg-[var(--gold)] hover:text-[var(--midnight)]"
+        <div ref={cardsRef} className="relative mt-10 md:mt-16 mx-auto" style={{ maxWidth: 1100 }}>
+          <div
+            ref={scrollRef}
+            className="flex overflow-x-auto md:grid md:grid-cols-3 gap-5 md:gap-6 pb-6 px-4 md:px-0 snap-x snap-mandatory hide-scrollbar"
+            onTouchStart={() => setIsPaused(true)}
+            onTouchEnd={() => {
+              setTimeout(() => setIsPaused(false), 3000);
+            }}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            {myBranches.map((branch, i) => (
+              <div
+                key={i}
+                className="branch-card flex flex-col text-center overflow-hidden shrink-0 snap-center w-[85vw] sm:w-[350px] md:w-auto"
                 style={{
-                  border: "1px solid var(--gold)",
-                  color: "var(--gold)",
-                  fontFamily: "Cairo, sans-serif",
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(212, 165, 116, 0.2)",
+                  borderRadius: 20,
                 }}
               >
-                واتساب
-              </a>
-            </div>
-          ))}
+                <div className="w-full h-40 md:h-56 relative bg-black/40">
+                  <img
+                    src={branch.image}
+                    alt={`فرع ${branch.city}`}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <div className="p-5 md:p-6 flex flex-col flex-grow items-center">
+                  <h3 className="text-2xl md:text-3xl font-bold" style={{ color: "var(--gold)" }}>
+                    {branch.city}
+                  </h3>
+                  
+                  {/* توحيد مقاس النصوص ومساحتها عشان الزراير تبقى على خط واحد */}
+                  <div className="min-h-[60px] md:min-h-[72px] flex items-center justify-center w-full mt-3 mb-5 md:mt-4 md:mb-6">
+                    <p
+                      className="body-text whitespace-pre-line leading-relaxed text-sm md:text-base w-full"
+                      style={{ color: "rgba(255,255,255,0.8)" }}
+                    >
+                      {branch.address}
+                    </p>
+                  </div>
+                  
+                  <a
+                    href={`https://wa.me/966${branch.phone.replace(/^0+/, "")}?text=${encodeURIComponent(`مرحباً، حابة استفسر عن الحجز في فرع ${branch.city}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex mt-auto px-6 py-2.5 md:px-8 md:py-3 rounded-full text-sm font-bold transition-all duration-300 hover:bg-[var(--gold)] hover:text-[var(--midnight)] flex items-center justify-center gap-2"
+                    style={{
+                      border: "1px solid var(--gold)",
+                      color: "var(--gold)",
+                      fontFamily: "Cairo, sans-serif",
+                      width: "100%"
+                    }}
+                  >
+                    احجزي في فرع {branch.city}
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* تلميح للعميل في الموبايل بس إنه يقدر يسحب */}
+          <div className="md:hidden flex justify-center items-center gap-2 mt-[-10px] opacity-50">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="2">
+              <path d="M17 8l4 4m0 0l-4 4m4-4H3" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <span className="text-sm font-medium" style={{ color: "rgba(255,255,255,0.6)" }}>اسحبي للتصفح</span>
+          </div>
         </div>
 
         {/* CTA */}
-        <div className="flex flex-col items-center mt-16 text-center">
+        <div className="flex flex-col items-center mt-6 md:mt-12 text-center">
+          {/* مسحنا الرقم اللي كان مزعج وحطينا بداله جملة شيك */}
           <p className="h2-text" style={{ color: "var(--gold)" }}>
-            {branchesContent.ctaLabel}
+            للحجز والاستفسار
           </p>
           <a
             href={siteConfig.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="pill-btn pill-btn-primary mt-5"
-            style={{ padding: "16px 48px" }}
+            className="pill-btn pill-btn-primary mt-4 md:mt-5 text-sm md:text-base"
+            style={{ padding: "12px 32px" }}
           >
             {branchesContent.cta}
           </a>

@@ -32,14 +32,18 @@ export function Testimonials() {
         
         {/* عنوان القسم */}
         <div ref={headerRef} className="text-center">
-          <span className="section-label">
-            {testimonialsContent.label}
-          </span>
-          <h2
-            className="h1-text mt-3"
-            style={{ color: "var(--text-primary)" }}
-          >
-            آراء عملائنا من خرائط Google
+          {/* التعديل الجديد: تقسيم الألوان زي ما طلبت بالظبط */}
+          <h2 className="h1-text mt-3" style={{ direction: "rtl" }}>
+            <span style={{ color: "var(--gold)" }}>آراء عملائنا </span>
+            <span style={{ color: "#1a1a1a" }}>من خرائط </span>
+            <span style={{ display: "inline-block", direction: "ltr", fontFamily: "Arial, sans-serif", fontWeight: "bold" }}>
+              <span style={{ color: "#4285F4" }}>G</span>
+              <span style={{ color: "#EA4335" }}>o</span>
+              <span style={{ color: "#FBBC05" }}>o</span>
+              <span style={{ color: "#4285F4" }}>g</span>
+              <span style={{ color: "#34A853" }}>l</span>
+              <span style={{ color: "#EA4335" }}>e</span>
+            </span>
           </h2>
         </div>
 
