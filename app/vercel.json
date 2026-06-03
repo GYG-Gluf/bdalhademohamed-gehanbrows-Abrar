@@ -1,9 +1,6 @@
 {
-  "build": {
-    "env": {
-      "VITE_BUILD_OUT_DIR": "dist"
-    }
-  },
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/(.*)",
