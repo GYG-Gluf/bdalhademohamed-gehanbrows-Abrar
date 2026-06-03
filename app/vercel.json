@@ -1,0 +1,13 @@
+{
+  "build": {
+    "env": {
+      "VITE_BUILD_OUT_DIR": "dist"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
