@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { servicesContent } from "@/content";
-import { EliteTouch } from "./EliteTouch"; // هنا ربطنا الملفين ببعض بشكل صحيح
+import { EliteTouch } from "./EliteTouch";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,13 +57,19 @@ export function Services() {
         .mobile-track.paused { animation-play-state: paused !important; }
       `}</style>
 
+      {/* النص العلوي - تم تصغير الخط الدهبي لدرجة text-base عشان يظبط على سطرين */}
       <div className="content-max mb-8 md:mb-16">
-        <div ref={headerRef} className="text-center max-w-6xl mx-auto px-4 md:px-0">
-          <h2 className="text-lg md:text-2xl lg:text-3xl font-semibold leading-relaxed" style={{ color: "var(--gold)" }}>{servicesContent.headline}</h2>
-          <p className="text-sm md:text-lg lg:text-xl font-medium mt-3 md:mt-6 leading-relaxed" style={{ color: "#4b5563" }}>{servicesContent.subtext}</p>
+        <div ref={headerRef} className="text-center max-w-4xl mx-auto px-4 md:px-0">
+          <h2 className="text-base md:text-3xl lg:text-4xl font-semibold leading-relaxed" style={{ color: "var(--gold)" }}>
+            {servicesContent.headline}
+          </h2>
+          <p className="text-sm md:text-lg lg:text-xl font-medium mt-3 md:mt-6 leading-relaxed" style={{ color: "#4b5563" }}>
+            {servicesContent.subtext}
+          </p>
         </div>
       </div>
 
+      {/* شبكة الكمبيوتر */}
       <div className="hidden md:block content-max mb-32" ref={desktopGalleryRef}>
         <div className="grid grid-cols-3 gap-10 px-4">
           {galleryImages.map((src, i) => (
@@ -80,19 +86,26 @@ export function Services() {
         </div>
       </div>
 
+      {/* شريط الموبايل مع حجم الصور الكبير */}
       <div className="md:hidden w-full mb-16 relative overflow-hidden" dir="ltr">
         <div className={`mobile-track gap-4 px-4 ${selectedImage ? 'paused' : ''}`}>
           {[...galleryImages, ...galleryImages].map((src, i) => (
-            <div key={`mob-${i}`} className="relative shrink-0 rounded-2xl overflow-hidden shadow-[0_8px_20px_rgba(0,0,0,0.08)] cursor-pointer" style={{ width: "260px", height: "200px" }} onClick={() => setSelectedImage(src)}>
+            <div 
+              key={`mob-${i}`} 
+              className="relative shrink-0 rounded-2xl overflow-hidden shadow-[0_8px_20px_rgba(0,0,0,0.08)] cursor-pointer" 
+              style={{ width: "82vw", maxWidth: "350px", aspectRatio: "1/1" }} 
+              onClick={() => setSelectedImage(src)}
+            >
               <img src={src} alt="أعمال" className="w-full h-full object-cover" loading="lazy" />
             </div>
           ))}
         </div>
       </div>
 
-      {/* هنا بنستدعي ملف إيليت تاتش اللي عدلناه عشان يظهر في مكانه الصح */}
+      {/* استدعاء قسم إيليت تاتش */}
       <EliteTouch />
 
+      {/* الـ Overlay */}
       {selectedImage && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4" onClick={() => setSelectedImage(null)}>
           <button className="absolute top-6 right-6 text-white text-xl" onClick={() => setSelectedImage(null)}>✕</button>

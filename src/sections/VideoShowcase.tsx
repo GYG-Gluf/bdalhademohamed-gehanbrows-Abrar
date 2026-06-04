@@ -10,7 +10,6 @@ export function VideoShowcase() {
   const videoColRef = useRef<HTMLDivElement>(null);
   const textColRef = useRef<HTMLDivElement>(null);
   
-  // State عشان نعرف إمتى نفتح الشاشة المكبرة بتاعت الفيديو
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
   useEffect(() => {
@@ -29,8 +28,7 @@ export function VideoShowcase() {
     <section ref={sectionRef} className="section-padding" style={{ background: "var(--midnight)" }}>
       <div className="content-max flex flex-col lg:flex-row items-center gap-16">
         
-        {/* Video Column */}
-        <div ref={videoColRef} className="w-full lg:w-[55%] flex-shrink-0">
+        <div ref={videoColRef} className="w-full lg:w-[55%] flex-shrink-0 order-2 lg:order-1">
           <div
             className="relative w-full overflow-hidden mx-auto cursor-pointer group"
             style={{
@@ -39,10 +37,8 @@ export function VideoShowcase() {
               borderRadius: 20,
               border: "1px solid rgba(212, 165, 116, 0.2)",
             }}
-            // لما نضغط على الفيديو اللي في الصفحة، يفتح المودال
             onClick={() => setIsVideoModalOpen(true)}
           >
-            {/* زرار التشغيل اللي بيظهر فوق الفيديو عشان يعرف العميلة إنه بيتداس عليه */}
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300 z-10 flex items-center justify-center">
                <div className="w-16 h-16 rounded-full bg-black/50 border-2 border-[var(--gold)] flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
                  <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--gold)" className="ml-1">
@@ -57,20 +53,18 @@ export function VideoShowcase() {
               muted
               loop
               playsInline
-              // onEnded بيضمن إن الفيديو لو وقف يعيد نفسه وميجيبش شاشة سودة
               onEnded={(e) => e.currentTarget.play()} 
               className="w-full h-full object-cover"
             />
           </div>
         </div>
 
-        {/* Text Column */}
-        <div ref={textColRef} className="w-full lg:w-[45%]">
+        <div ref={textColRef} className="w-full lg:w-[45%] order-1 lg:order-2 text-right" dir="rtl">
           <span className="section-label">{videoContent.label}</span>
           <h2 className="h1-text mt-3" style={{ color: "white" }}>{videoContent.headline}</h2>
           <p className="body-large mt-5" style={{ color: "rgba(255,255,255,0.7)" }}>{videoContent.body}</p>
 
-          <div className="flex flex-col gap-5 mt-8">
+          <div className="flex flex-col gap-5 mt-8 items-start">
             {videoContent.features.map((feature, i) => (
               <div key={i} className="video-feature flex items-center gap-3">
                 <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "var(--gold)" }}>
@@ -78,24 +72,25 @@ export function VideoShowcase() {
                     <path d="M3 7L6 10L11 4" />
                   </svg>
                 </div>
-                <span className="body-text" style={{ color: "rgba(255,255,255,0.8)" }}>{feature}</span>
+                <span className="body-text text-right" style={{ color: "rgba(255,255,255,0.8)" }}>{feature}</span>
               </div>
             ))}
           </div>
 
-          <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" className="pill-btn pill-btn-primary mt-10 inline-flex">
-            {videoContent.cta}
-          </a>
+          {/* التعديل هنا: حطينا الزرار في حاوية (div) عشان نوسّطه في الموبايل ونخليه يمين في اللاب توب */}
+          <div className="flex justify-center lg:justify-start w-full mt-10">
+            <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" className="pill-btn pill-btn-primary inline-flex">
+              {videoContent.cta}
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* الشاشة المكبرة للفيديو (Video Modal) */}
       {isVideoModalOpen && (
         <div 
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-md p-4 md:p-10"
           onClick={() => setIsVideoModalOpen(false)}
         >
-          {/* زرار الإغلاق (X) */}
           <button 
             className="absolute top-6 right-6 md:top-10 md:right-10 text-white bg-white/10 hover:bg-white/20 border border-white/20 w-12 h-12 rounded-full flex items-center justify-center text-xl transition-all duration-300 z-[110]"
             onClick={() => setIsVideoModalOpen(false)}
@@ -103,7 +98,6 @@ export function VideoShowcase() {
             ✕
           </button>
           
-          {/* الفيديو المكبر (بصوت وبزراير تحكم) */}
           <div className="relative w-full max-w-[400px] max-h-[90vh] mx-auto" onClick={(e) => e.stopPropagation()}>
             <video 
               src={videoContent.videoSrc} 

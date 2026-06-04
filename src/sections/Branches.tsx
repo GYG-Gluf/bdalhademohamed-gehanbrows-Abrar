@@ -33,6 +33,9 @@ export function Branches() {
     childSelector: ".branch-card",
   });
 
+  // State الخاص بتكبير صورة الفرع
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
   // --- برمجة الأوتو سكرول (Auto-scroll) للموبايل ---
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
@@ -65,7 +68,7 @@ export function Branches() {
   return (
     <section
       id="branches"
-      className="section-padding"
+      className="section-padding relative"
       style={{ background: "var(--midnight)" }}
     >
       <style>{`
@@ -117,12 +120,25 @@ export function Branches() {
                   borderRadius: 20,
                 }}
               >
-                <div className="w-full h-40 md:h-56 relative bg-black/40">
+                {/* التعديل 1: تكبير الصورة وخاصية الضغط للتكبير */}
+                <div 
+                  className="w-full h-52 md:h-64 relative bg-black/40 cursor-pointer group"
+                  onClick={() => setSelectedImage(branch.image)}
+                >
                   <img
                     src={branch.image}
                     alt={`فرع ${branch.city}`}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                  {/* علامة تكبير فخمة تظهر عند الوقوف على الصورة */}
+                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <line x1="11" y1="8" x2="11" y2="14"></line>
+                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                     </svg>
+                  </div>
                 </div>
 
                 <div className="p-5 md:p-6 flex flex-col flex-grow items-center">
@@ -170,7 +186,6 @@ export function Branches() {
 
         {/* CTA */}
         <div className="flex flex-col items-center mt-6 md:mt-12 text-center">
-          {/* مسحنا الرقم اللي كان مزعج وحطينا بداله جملة شيك */}
           <p className="h2-text" style={{ color: "var(--gold)" }}>
             للحجز والاستفسار
           </p>
@@ -185,6 +200,26 @@ export function Branches() {
           </a>
         </div>
       </div>
+
+      {/* التعديل 2: الـ Overlay الخاص بتكبير صورة الفرع */}
+      {selectedImage && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4" 
+          onClick={() => setSelectedImage(null)}
+        >
+          <button 
+            className="absolute top-6 right-6 text-white text-3xl font-bold transition-transform hover:scale-110" 
+            onClick={() => setSelectedImage(null)}
+          >
+            ✕
+          </button>
+          <img 
+            src={selectedImage} 
+            alt="تكبير الفرع" 
+            className="max-w-full max-h-[90vh] object-contain rounded-2xl animate-[fadeIn_0.3s_ease-out]" 
+          />
+        </div>
+      )}
     </section>
   );
 }

@@ -44,7 +44,6 @@ export function EliteTouch() {
   return (
     <section 
       ref={sectionRef} 
-      // التأكيد على منع أي خروج عن النص: w-full max-w-[100vw] overflow-hidden
       className="relative pt-16 pb-24 md:py-32 mb-12 md:mb-20 w-full max-w-[100vw] overflow-hidden" 
       style={{ 
         background: "var(--midnight)", 
@@ -52,16 +51,36 @@ export function EliteTouch() {
         borderTopRightRadius: "3rem",
       }}
     >
+      {/* ستايل تأثير اللمعان (Shimmer Effect) الخاص بباقة إيليت تاتش */}
+      <style>{`
+        @keyframes shineEffectElite {
+          to { background-position: 200% center; }
+        }
+        .shimmer-text-elite {
+          background: linear-gradient(
+            to right, 
+            var(--gold) 20%, 
+            #ffffff 50%, 
+            var(--gold) 80%
+          );
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: shineEffectElite 3s linear infinite;
+          display: inline-block;
+        }
+      `}</style>
+
       <div className="content-max flex flex-col md:flex-row items-center justify-between gap-12 md:gap-20 px-4 md:px-0 mx-auto w-full">
         
-        {/* قسم النص */}
-        <div ref={textRef} className="w-full md:w-1/2 flex flex-col text-center md:text-right z-10" dir="rtl">
+        <div ref={textRef} className="w-full md:w-1/2 flex flex-col text-right z-10" dir="rtl">
           <p className="text-[1.1rem] md:text-3xl leading-relaxed mb-4 md:mb-8 font-semibold" style={{ color: "white" }}>
             و لإن أجمل اللحظات اللي تحتاج نكون بقمة أنوثتنا تيجي و احنا مو مستعدين لها 
             <span className="inline-block mr-2" style={{ fontFamily: '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif' }}>🥹</span>
           </p>
           
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 disney-font" style={{ color: "var(--gold)" }}>
+          {/* التعديل هنا: إضافة كلاس shimmer-text-elite عشان تأثير النور يشتغل */}
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 disney-font shimmer-text-elite">
             باقة " إيليت تاتش "
           </h2>
           
@@ -80,13 +99,10 @@ export function EliteTouch() {
           </a>
         </div>
 
-        {/* قسم الصورة */}
-        <div ref={imgRef} className="w-full md:w-1/2 flex justify-center mt-12 md:mt-0 px-4 md:px-0">
-          
-          <div className="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[500px] lg:max-w-[650px] aspect-square flex justify-center items-center">
+        <div ref={imgRef} className="w-full md:w-1/2 flex justify-center mt-14 md:mt-0 px-4 md:px-0">
+          <div className="relative w-full max-w-[330px] sm:max-w-[380px] md:max-w-[500px] lg:max-w-[650px] aspect-square flex justify-center items-center">
             
-            {/* التعديل السحري: استخدمنا scale-[1.15] بدل w-[115%] عشان نكبر الدايرة من غير ما نبوظ عرض الصفحة */}
-            <div className="absolute inset-0 w-full h-full scale-[1.15] rounded-full border-2 border-[var(--gold)] opacity-20 z-0 animate-pulse pointer-events-none"></div>
+            <div className="absolute inset-0 w-full h-full scale-[1.18] rounded-full border border-[var(--gold)] opacity-30 z-0 animate-pulse pointer-events-none"></div>
 
             <div className="relative w-full h-full rounded-full md:rounded-[2rem] border-[3px] border-[var(--gold)] md:border md:border-[#c5a880]/30 p-[6px] md:p-0 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-10">
               
@@ -102,7 +118,7 @@ export function EliteTouch() {
                     style={{ transition: "opacity 1s ease-in-out, transform 4s linear" }}
                   />
                 ))}
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--midnight)] via-transparent to-transparent opacity-60 md:opacity-60"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--midnight)] via-transparent to-transparent opacity-50 md:opacity-60"></div>
               </div>
               
             </div>

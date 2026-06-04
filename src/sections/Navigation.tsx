@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { siteConfig, navLinks } from "@/content";
 
-// دالة أيقونات السوشيال ميديا الخاصة بالشريط العلوي (بلون موحد)
 function NavSocialIcon({ type }: { type: "tiktok" | "instagram" | "snapchat" }) {
   const icons = {
     tiktok: (
@@ -74,14 +73,37 @@ export function Navigation() {
         .animated-logo-img {
           animation: popAndFloat 4s infinite ease-in-out;
         }
+        
+        /* أكواد الخلفية للشريط العلوي (بقى غامق في الموبايل واللاب توب) */
+        .responsive-nav {
+          background: var(--midnight); 
+        }
+        .responsive-nav.is-scrolled {
+          background: rgba(17, 17, 17, 0.98); /* لون أسمر قوي لما تنزل بالسكرول */
+        }
+
+        /* --- تأثير النور (Shimmer Effect) --- */
+        @keyframes shineEffect {
+          to { background-position: 200% center; }
+        }
+        .shimmer-text {
+          background: linear-gradient(
+            to right, 
+            var(--gold) 20%, 
+            #ffffff 50%, 
+            var(--gold) 80%
+          );
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: shineEffect 3s linear infinite;
+          display: inline-block;
+        }
       `}</style>
 
       <nav
-        className="fixed top-0 right-0 left-0 z-50 h-20 transition-all duration-300"
+        className={`fixed top-0 right-0 left-0 z-50 h-20 transition-all duration-300 responsive-nav ${scrolled ? 'is-scrolled' : ''}`}
         style={{
-          background: scrolled
-            ? "rgba(255, 248, 240, 0.95)"
-            : "rgba(255, 248, 240, 0.92)",
           backdropFilter: "blur(16px)",
           WebkitBackdropFilter: "blur(16px)",
           borderBottom: "1px solid rgba(212, 165, 116, 0.2)",
@@ -107,10 +129,9 @@ export function Navigation() {
             </div>
             
             <span
-              className="disney-font text-2xl md:text-3xl font-normal"
-              style={{ color: "var(--gold)" }}
+              className="disney-font text-2xl md:text-3xl font-normal shimmer-text"
             >
-              {siteConfig.brand}
+              GEHANBROWS
             </span>
           </a>
 
@@ -124,17 +145,15 @@ export function Navigation() {
                   handleNavClick(link.href);
                 }}
                 className="font-cairo text-sm font-medium transition-colors duration-300 hover:text-[var(--gold)]"
-                style={{ color: "var(--text-primary)" }}
+                style={{ color: "white" }} /* التعديل هنا: خلينا لينكات اللاب توب لونها أبيض عشان تبان على الخلفية السمرة */
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          {/* التعديل هنا: دمجنا أيقونات السوشيال ميديا مع زرار الهامبرجر في اليسار */}
           <div className="flex items-center gap-4 md:gap-6">
             
-            {/* شريط المنصات (الدهبي) */}
             <div className="flex items-center gap-3" style={{ color: "var(--gold)" }}>
               <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="transition-transform duration-300 hover:scale-110" aria-label="Instagram">
                 <NavSocialIcon type="instagram" />
@@ -162,17 +181,17 @@ export function Navigation() {
               aria-label="Toggle menu"
             >
               <span
-                className="w-6 h-0.5 bg-[var(--midnight)] transition-all duration-300"
+                className="w-6 h-0.5 bg-[var(--gold)] transition-all duration-300"
                 style={{
                   transform: mobileOpen ? "rotate(45deg) translate(4px, 4px)" : "none",
                 }}
               />
               <span
-                className="w-6 h-0.5 bg-[var(--midnight)] transition-all duration-300"
+                className="w-6 h-0.5 bg-[var(--gold)] transition-all duration-300"
                 style={{ opacity: mobileOpen ? 0 : 1 }}
               />
               <span
-                className="w-6 h-0.5 bg-[var(--midnight)] transition-all duration-300"
+                className="w-6 h-0.5 bg-[var(--gold)] transition-all duration-300"
                 style={{
                   transform: mobileOpen ? "rotate(-45deg) translate(4px, -4px)" : "none",
                 }}
@@ -187,11 +206,11 @@ export function Navigation() {
         onClick={() => setMobileOpen(false)}
       />
 
-      {/* Mobile Menu */}
       <div
-        className={`fixed top-0 right-0 bottom-0 z-[70] w-72 bg-[var(--cream)] transition-transform duration-300 ease-out md:hidden ${
+        className={`fixed top-0 right-0 bottom-0 z-[70] w-72 transition-transform duration-300 ease-out md:hidden ${
           mobileOpen ? "translate-x-0" : "translate-x-full"
         }`}
+        style={{ background: "var(--midnight)" }}
       >
         <div className="p-6 pt-12 flex flex-col h-full overflow-y-auto">
           
@@ -203,8 +222,8 @@ export function Navigation() {
                 className="animated-logo-img w-16 h-16 object-contain"
               />
             </div>
-            <span className="disney-font text-2xl font-normal" style={{ color: "var(--gold)" }}>
-              {siteConfig.brand}
+            <span className="disney-font text-2xl font-normal shimmer-text">
+              GEHANBROWS
             </span>
           </div>
 
@@ -219,7 +238,7 @@ export function Navigation() {
                 }}
                 className="font-cairo text-lg font-medium transition-colors duration-300 hover:text-[var(--gold)] text-center"
                 style={{
-                  color: "var(--text-primary)",
+                  color: "white",
                   animationDelay: `${i * 0.05}s`,
                 }}
               >
