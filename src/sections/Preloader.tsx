@@ -29,13 +29,10 @@ export function Preloader() {
 
       <div className="text-center space-y-4 px-4" dir="rtl">
         <p className="text-white text-xl md:text-2xl font-bold animate-[fadeInUp_0.5s_ease-out_0.2s_both]">
-          🥰 اهلا بك فى عالم الجمال بدون ميكب
+          🥰 بدون ميكب اصحي من نومك باربي
         </p>
         <p className="text-[#c5a880] text-lg md:text-xl font-medium animate-[fadeInUp_0.5s_ease-out_0.4s_both]">
-          💁‍♀️ سبع سنوات سوينا أكثر من 1750 حالة
-        </p>
-        <p className="text-gray-300 text-md md:text-lg animate-[fadeInUp_0.5s_ease-out_0.6s_both]">
-          🇧🇷 فريق أخصائيات برازيلي عالمي
+          🇧🇷 بفضل تقنياتنا المبتكرة وفريقنا العالمى
         </p>
         <p className="text-gray-400 text-sm md:text-md animate-[fadeInUp_0.5s_ease-out_0.8s_both]">
           📍 الرياض | جدة | الخبر

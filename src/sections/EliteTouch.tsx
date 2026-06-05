@@ -51,7 +51,6 @@ export function EliteTouch() {
         borderTopRightRadius: "3rem",
       }}
     >
-      {/* ستايل تأثير اللمعان (Shimmer Effect) الخاص بباقة إيليت تاتش */}
       <style>{`
         @keyframes shineEffectElite {
           to { background-position: 200% center; }
@@ -71,35 +70,51 @@ export function EliteTouch() {
         }
       `}</style>
 
-      <div className="content-max flex flex-col md:flex-row items-center justify-between gap-12 md:gap-20 px-4 md:px-0 mx-auto w-full">
+      <div className="content-max flex flex-col md:flex-row items-center justify-between gap-10 md:gap-20 px-4 md:px-0 mx-auto w-full">
         
-        <div ref={textRef} className="w-full md:w-1/2 flex flex-col text-right z-10" dir="rtl">
-          <p className="text-[1.1rem] md:text-3xl leading-relaxed mb-4 md:mb-8 font-semibold" style={{ color: "white" }}>
-            و لإن أجمل اللحظات اللي تحتاج نكون بقمة أنوثتنا تيجي و احنا مو مستعدين لها 
-            <span className="inline-block mr-2" style={{ fontFamily: '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif' }}>🥹</span>
+        {/* التعديل الجذري للـ UX: text-right و items-start عشان كل حاجة تيجي يمين ومنظمة في الموبايل والويب */}
+        <div ref={textRef} className="w-full md:w-1/2 flex flex-col text-right items-start z-10" dir="rtl">
+          
+          {/* الجملة الافتتاحية */}
+          <p className="text-[1.1rem] md:text-[1.5rem] leading-relaxed mb-3 md:mb-5 font-semibold text-white w-full">
+            و لأن أجمل اللحظات اللي نحتاج نكون بقمة أنوثتنا تجي وإحنا مو مستعدين لها
+            <span className="inline-block mr-1" style={{ fontFamily: '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif' }}>🥹✨</span>
           </p>
           
-          {/* التعديل هنا: إضافة كلاس shimmer-text-elite عشان تأثير النور يشتغل */}
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 disney-font shimmer-text-elite">
+          {/* اسم الباقة */}
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold pt-2 pb-1 mb-4 md:mb-6 leading-normal disney-font shimmer-text-elite w-full">
             باقة " إيليت تاتش "
           </h2>
           
-          <p className="text-[1.3rem] md:text-2xl leading-relaxed mb-8 md:mb-10" style={{ color: "rgba(255,255,255,0.8)" }}>
-            جمال ينام معك ويصحى قبلك و يخلي جمالك دايما مشرق حتى وانتي نايمة
-          </p>
+          {/* تفاصيل الباقة المنسقة سطر بسطر - مسافات مدروسة (gap-2) */}
+          <div className="text-[1.05rem] md:text-[1.2rem] leading-relaxed mb-6 md:mb-10 flex flex-col gap-2 md:gap-3 w-full" style={{ color: "rgba(255,255,255,0.85)" }}>
+            <p className="font-medium text-white text-[1.15rem] md:text-[1.3rem]">
+              نامي واصحي وأنتي حلوة <span style={{ fontFamily: '"Segoe UI Emoji", sans-serif' }}>🤍</span>
+            </p>
+            <p>سنة ونص حواجب مرتبة</p>
+            <p>وشفايف موردة طبيعي بدون ولا نقطه روج 💋…</p>
+            
+            <p className="mt-2 md:mt-4 font-bold text-[1.2rem] md:text-[1.4rem]" style={{ color: "var(--gold)" }}>
+              الجمال الحقيقي؟
+            </p>
+            <p className="font-medium text-white">
+              إنك تكونين حلوة بدون أي مجهود او تعب يومي<span style={{ fontFamily: '"Segoe UI Emoji", sans-serif' }}>✨</span>
+            </p>
+          </div>
           
+          {/* الزرار واخد self-start عشان يفضل على اليمين مع النص */}
           <a
             href={siteConfig.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex self-center md:self-start pill-btn text-base md:text-lg"
+            className="inline-flex self-start pill-btn text-base md:text-lg"
             style={{ background: "var(--gold)", color: "var(--midnight)", border: "none" }}
           >
-            اكتشفي سحر إيليت تاتش
+            أعرفي المزيد
           </a>
         </div>
 
-        <div ref={imgRef} className="w-full md:w-1/2 flex justify-center mt-14 md:mt-0 px-4 md:px-0">
+        <div ref={imgRef} className="w-full md:w-1/2 flex justify-center mt-8 md:mt-0 px-4 md:px-0">
           <div className="relative w-full max-w-[330px] sm:max-w-[380px] md:max-w-[500px] lg:max-w-[650px] aspect-square flex justify-center items-center">
             
             <div className="absolute inset-0 w-full h-full scale-[1.18] rounded-full border border-[var(--gold)] opacity-30 z-0 animate-pulse pointer-events-none"></div>

@@ -28,7 +28,7 @@ export const navLinks = [
 
 export const heroContent = {
   preHeadline: "",
-  headline: "سِحر الجمال البرازيلي",
+  headline: "ماتشلين هم تصحين وجهك طافي وشاحب بدون الميكب",
   subHeadline:
     "",
   ctaPrimary: "احجزي موعدك",
@@ -38,7 +38,7 @@ export const heroContent = {
 export const servicesContent = {
   label: "",
   headline: "تتخيلي العالم تقوم الصبح متوهقة واهي تحط ميكب وتلحق علي الدوام قبل زحمة الطريق",
-  subtext: "وانتى تقومين من نومك باربي كانك اميرة لديزني بس تفرشين اسنانك وعلى الدوام وانتى قمر ",
+  subtext: "وانتى تقومين من نومك باربي كانك اميرة لديزني بس تفرشين اسنانك وعلى الدوام وانتى قمر حواجبك مرسومه شعرة شعرة وشفايفك وردية بدون ميكب ",
   services: [
     {
       title: "تقنية المايكرو",
