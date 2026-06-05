@@ -9,6 +9,7 @@ export default defineConfig({
   plugins: [inspectAttr(), react()],
   server: {
     port: 3000,
+    host: '0.0.0.0', // السطر ده هو اللي هيخلي الرابط التاني يظهر
   },
   resolve: {
     alias: {

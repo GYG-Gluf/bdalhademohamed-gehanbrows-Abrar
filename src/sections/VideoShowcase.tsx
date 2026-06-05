@@ -96,9 +96,9 @@ export function VideoShowcase() {
               </svg>
             </div>
             <h2 className="text-[1.2rem] md:text-[1.4rem] font-bold leading-relaxed text-right w-full" style={{ color: "white" }}>
-              فريق برازيلي عالمي بتوجيه واشراف
+              فريق برازيلي عالمي بتوجيه واشراف الماستر الشهيرة
               <span className="block w-full mt-3 mb-1 disney-font shimmer-text-elite text-[1.6rem] md:text-[2rem]" style={{ color: "var(--gold)" }}>
-                ( ماستر جيهان الفارس )
+                (  جيهان الفارس )
               </span>
             </h2>
           </div>

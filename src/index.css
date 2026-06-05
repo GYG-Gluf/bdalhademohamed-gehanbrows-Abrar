@@ -14,6 +14,25 @@
 
 @layer base {
   :root {
+    /* كل ما الشاشة تكبر، الخط بيكبر أوتوماتيك بين القيمتين دول */
+    --font-scale-base: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+    --font-scale-h1: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+    --spacing-scale: clamp(1rem, 0.5rem + 2vw, 3rem);
+  }
+
+  body {
+    font-size: var(--font-scale-base);
+  }
+}
+
+/* دي بقى "الخلطة السحرية" */
+@layer utilities {
+  .fluid-text-h1 { font-size: var(--font-scale-h1); }
+  .fluid-p { font-size: var(--font-scale-base); }
+  .fluid-gap { gap: var(--spacing-scale); }
+}
+@layer base {
+  :root {
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
