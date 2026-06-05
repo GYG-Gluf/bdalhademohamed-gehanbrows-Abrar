@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { branchesContent, siteConfig } from "@/content";
 
@@ -87,15 +87,7 @@ export function Branches() {
           <h2 className="h2-text" style={{ color: "var(--gold)" }}>
             {branchesContent.label}
           </h2>
-          <h2 className="h1-text mt-2 md:mt-3" style={{ color: "white" }}>
-            {branchesContent.headline}
-          </h2>
-          <p
-            className="body-text mt-3 md:mt-4"
-            style={{ color: "rgba(255,255,255,0.6)" }}
-          >
-            {branchesContent.subtext}
-          </p>
+          {/* تم إزالة التاجات الفارغة التي كانت تسبب الـ Error والمسافات الزائدة */}
         </div>
 
         {/* Branch Cards */}
@@ -186,9 +178,7 @@ export function Branches() {
 
         {/* CTA */}
         <div className="flex flex-col items-center mt-6 md:mt-12 text-center">
-          <p className="h2-text" style={{ color: "var(--gold)" }}>
-            للحجز والاستفسار
-          </p>
+          {/* تم إزالة التاج الفارغ هنا أيضاً لتنظيف الكود */}
           <a
             href={siteConfig.whatsappLink}
             target="_blank"

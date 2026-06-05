@@ -10,15 +10,37 @@ export function VideoShowcase() {
   const videoColRef = useRef<HTMLDivElement>(null);
   const textColRef = useRef<HTMLDivElement>(null);
   
+  // ريفرنس العداد
+  const counterRef = useRef<HTMLSpanElement>(null);
+  
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
   useEffect(() => {
     if (!sectionRef.current || !videoColRef.current || !textColRef.current) return;
 
     const ctx = gsap.context(() => {
+      // الحركات الأساسية لدخول العناصر
       gsap.fromTo(videoColRef.current, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: "top 75%", toggleActions: "play none none none" } });
       gsap.fromTo(textColRef.current, { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.15, scrollTrigger: { trigger: sectionRef.current, start: "top 75%", toggleActions: "play none none none" } });
       gsap.fromTo(".video-feature", { x: 20, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.1, duration: 0.6, delay: 0.4, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: "top 75%", toggleActions: "play none none none" } });
+
+      // تأثير العداد المتحرك بالأرقام الإنجليزية
+      const counterObj = { val: 0 };
+      gsap.to(counterObj, {
+        val: 1750, 
+        duration: 2.5, 
+        ease: "power2.out", 
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 75%",
+          toggleActions: "play none none none"
+        },
+        onUpdate: () => {
+          if (counterRef.current) {
+            counterRef.current.innerText = Math.ceil(counterObj.val).toString();
+          }
+        }
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -26,22 +48,22 @@ export function VideoShowcase() {
 
   return (
     <section ref={sectionRef} className="section-padding" style={{ background: "var(--midnight)" }}>
-      <div className="content-max flex flex-col lg:flex-row items-center gap-16">
+      <div className="content-max flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
         
-        <div ref={videoColRef} className="w-full lg:w-[55%] flex-shrink-0 order-2 lg:order-1">
+        <div ref={videoColRef} className="w-full lg:w-[50%] flex-shrink-0 order-2 lg:order-1">
           <div
-            className="relative w-full overflow-hidden mx-auto cursor-pointer group"
+            className="relative w-full overflow-hidden mx-auto cursor-pointer group shadow-[0_15px_40px_rgba(0,0,0,0.4)]"
             style={{
               aspectRatio: "9/16",
-              maxHeight: 520,
-              borderRadius: 20,
+              maxHeight: 560,
+              borderRadius: "2rem",
               border: "1px solid rgba(212, 165, 116, 0.2)",
             }}
             onClick={() => setIsVideoModalOpen(true)}
           >
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300 z-10 flex items-center justify-center">
-               <div className="w-16 h-16 rounded-full bg-black/50 border-2 border-[var(--gold)] flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
-                 <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--gold)" className="ml-1">
+               <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-black/50 border-2 border-[var(--gold)] flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 shadow-[0_0_20px_rgba(212,165,116,0.3)]">
+                 <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--gold)" className="ml-1 md:ml-2 w-6 h-6 md:w-8 md:h-8">
                    <path d="M5 3l14 9-14 9V3z" />
                  </svg>
                </div>
@@ -54,33 +76,76 @@ export function VideoShowcase() {
               loop
               playsInline
               onEnded={(e) => e.currentTarget.play()} 
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </div>
         </div>
 
-        <div ref={textColRef} className="w-full lg:w-[45%] order-1 lg:order-2 text-right" dir="rtl">
-          <span className="section-label">{videoContent.label}</span>
-          <h2 className="h1-text mt-3" style={{ color: "white" }}>{videoContent.headline}</h2>
-          <p className="body-large mt-5" style={{ color: "rgba(255,255,255,0.7)" }}>{videoContent.body}</p>
-
-          <div className="flex flex-col gap-5 mt-8 items-start">
-            {videoContent.features.map((feature, i) => (
-              <div key={i} className="video-feature flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "var(--gold)" }}>
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--midnight)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 7L6 10L11 4" />
-                  </svg>
-                </div>
-                <span className="body-text text-right" style={{ color: "rgba(255,255,255,0.8)" }}>{feature}</span>
-              </div>
-            ))}
+        <div ref={textColRef} className="w-full lg:w-[50%] order-1 lg:order-2 text-right flex flex-col items-start" dir="rtl">
+          
+          <div className="self-center inline-flex items-center gap-2 py-2 px-5 md:px-6 rounded-full border border-[var(--gold)]/40 mb-6 md:mb-8 text-center" style={{ background: "linear-gradient(90deg, rgba(212,165,116,0.15) 0%, rgba(212,165,116,0.05) 100%)" }}>
+            <span className="text-[1.1rem] md:text-[1.25rem] font-bold tracking-wide" style={{ color: "var(--gold)" }}>
+             مراكز جيهان الفارس | ثقه لها أصل وفصل
+            </span>
+          </div>
+          
+          <div className="flex items-start gap-3 w-full mb-5 md:mb-6">
+            <div className="w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1 shadow-[0_0_10px_rgba(212,165,116,0.3)]" style={{ background: "var(--gold)" }}>
+              <svg viewBox="0 0 14 14" fill="none" stroke="var(--midnight)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 md:w-4 md:h-4">
+                <path d="M3 7L6 10L11 4" />
+              </svg>
+            </div>
+            <h2 className="text-[1.2rem] md:text-[1.4rem] font-bold leading-relaxed text-right w-full" style={{ color: "white" }}>
+              فريق برازيلي عالمي بتوجيه واشراف
+              <span className="block w-full mt-3 mb-1 disney-font shimmer-text-elite text-[1.6rem] md:text-[2rem]" style={{ color: "var(--gold)" }}>
+                ( ماستر جيهان الفارس )
+              </span>
+            </h2>
+          </div>
+          
+          {/* التعديل هنا: دمجنا النص مع علامة الصح بنفس ستايل الـ Features */}
+          <div className="flex items-start gap-3 w-full mb-6 md:mb-8">
+            <div className="w-6 h-6 md:w-7 md:h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-1 shadow-[0_0_10px_rgba(212,165,116,0.3)]" style={{ background: "var(--gold)" }}>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--midnight)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 md:w-4 md:h-4">
+                <path d="M3 7L6 10L11 4" />
+              </svg>
+            </div>
+            <p className="text-[1.1rem] md:text-[1.3rem] leading-relaxed font-medium text-right w-full" style={{ color: "rgba(255,255,255,0.9)" }}>
+              واحدة من أول أربعة ادخلو المايكرو بتقنية <span className="font-bold" style={{ color: "var(--gold)" }}>فيبروز</span>
+              <br className="block md:hidden" />
+              {" "}للمملكة قبل ثمان سنوات ✨
+            </p>
           </div>
 
-          {/* التعديل هنا: حطينا الزرار في حاوية (div) عشان نوسّطه في الموبايل ونخليه يمين في اللاب توب */}
-          <div className="flex justify-center lg:justify-start w-full mt-10">
-            <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" className="pill-btn pill-btn-primary inline-flex">
-              {videoContent.cta}
+          <div className="flex flex-col gap-5 md:gap-6 items-start w-full">
+            
+            <div className="video-feature flex items-start gap-3 w-full">
+              <div className="w-6 h-6 md:w-7 md:h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-1 shadow-[0_0_10px_rgba(212,165,116,0.3)]" style={{ background: "var(--gold)" }}>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--midnight)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 md:w-4 md:h-4">
+                  <path d="M3 7L6 10L11 4" />
+                </svg>
+              </div>
+              <p className="text-[1.05rem] md:text-[1.2rem] text-right leading-relaxed font-medium" style={{ color: "rgba(255,255,255,0.85)" }}>
+                سجل موثق للاكثر من <span className="text-white font-bold" ref={counterRef}>0</span> <span className="text-white font-bold">حالة</span> تم تصويرها بعدسة جوال عادية بإضاءة الغرفة <span className="font-bold" style={{ color: "var(--gold)" }}>بدون تعديل او فلتر</span> 📸
+              </p>
+            </div>
+
+            <div className="video-feature flex items-start gap-3 w-full">
+              <div className="w-6 h-6 md:w-7 md:h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-1 shadow-[0_0_10px_rgba(212,165,116,0.3)]" style={{ background: "var(--gold)" }}>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--midnight)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 md:w-4 md:h-4">
+                  <path d="M3 7L6 10L11 4" />
+                </svg>
+              </div>
+              <p className="text-[1.05rem] md:text-[1.2rem] text-right leading-relaxed font-medium" style={{ color: "rgba(255,255,255,0.85)" }}>
+                أي صورة او فيديو بحساباتنا تم تصويره بسنابنا داخل مراكزنا بالرياض وجدة والخبر 📍💖
+              </p>
+            </div>
+            
+          </div>
+
+          <div className="flex justify-start w-full mt-10 md:mt-12">
+            <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" className="pill-btn pill-btn-primary inline-flex text-[1.1rem] md:text-xl py-3 md:py-4 px-8 md:px-10">
+              اعرفي المزيد
             </a>
           </div>
         </div>

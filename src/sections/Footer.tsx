@@ -5,7 +5,6 @@ function SocialIcon({ type }: { type: "tiktok" | "instagram" | "snapchat" | "wha
   const icons = {
     tiktok: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        {/* TikTok Original Colors (Cyan, Red, White) */}
         <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.88-2.88 2.89 2.89 0 012.88-2.88c.4 0 .78.08 1.13.22v-3.5a6.37 6.37 0 00-1.13-.11A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.33 6.34 6.34 6.34 0 006.33-6.33V9.91a8.27 8.27 0 004.83 1.54V7.92a4.85 4.85 0 01-1.05-.23z" fill="#25F4EE" transform="translate(-1, -1)" opacity="0.8"/>
         <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.88-2.88 2.89 2.89 0 012.88-2.88c.4 0 .78.08 1.13.22v-3.5a6.37 6.37 0 00-1.13-.11A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.33 6.34 6.34 6.34 0 006.33-6.33V9.91a8.27 8.27 0 004.83 1.54V7.92a4.85 4.85 0 01-1.05-.23z" fill="#FE2C55" transform="translate(1, 1)" opacity="0.8"/>
         <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.88-2.88 2.89 2.89 0 012.88-2.88c.4 0 .78.08 1.13.22v-3.5a6.37 6.37 0 00-1.13-.11A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.33 6.34 6.34 6.34 0 006.33-6.33V9.91a8.27 8.27 0 004.83 1.54V7.92a4.85 4.85 0 01-1.05-.23z" fill="#FFFFFF"/>
@@ -49,28 +48,28 @@ export function Footer() {
   });
 
   return (
-    <footer style={{ background: "var(--midnight)", padding: "80px 0 40px" }}>
-      <div className="content-max">
+    <footer className="bg-[#241f1a] md:bg-[var(--midnight)] py-12 md:py-20">
+      <div className="content-max px-4">
         {/* Tier 1 */}
         <div
           ref={colsRef}
-          className="grid grid-cols-1 md:grid-cols-3 gap-12"
+          className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12"
         >
           {/* Column 1 - Brand */}
-          <div className="footer-col">
+          <div className="footer-col flex flex-col items-start text-right">
             <a
               href="#hero"
               onClick={(e) => {
                 e.preventDefault();
                 document.querySelector("#hero")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="font-cairo text-2xl font-bold"
+              className="font-cairo text-[2rem] md:text-3xl font-bold mb-2"
               style={{ color: "var(--gold)" }}
             >
               جيهان الفارس
             </a>
             <p
-              className="body-text mt-3"
+              className="body-text mt-2 md:mt-3"
               style={{ color: "rgba(255,255,255,0.85)" }}
             >
               {siteConfig.tagline}
@@ -78,14 +77,14 @@ export function Footer() {
           </div>
 
           {/* Column 2 - Quick Links */}
-          <div className="footer-col">
+          <div className="footer-col flex flex-col items-start text-right">
             <h4
-              className="font-cairo font-semibold text-lg mb-4"
+              className="font-cairo font-semibold text-xl mb-5"
               style={{ color: "white" }}
             >
               روابط سريعة
             </h4>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-4 items-start">
               {footerContent.quickLinks.map((link) => (
                 <li key={link.href}>
                   <a
@@ -94,7 +93,7 @@ export function Footer() {
                       e.preventDefault();
                       document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="body-text transition-colors duration-300 hover:text-[var(--gold)]"
+                    className="body-text transition-colors duration-300 hover:text-[var(--gold)] text-[1.1rem]"
                     style={{ color: "rgba(255,255,255,0.7)" }}
                   >
                     {link.label}
@@ -105,21 +104,22 @@ export function Footer() {
           </div>
 
           {/* Column 3 - Contact & Socials */}
-          <div className="footer-col">
+          <div className="footer-col flex flex-col items-start text-right">
             <h4
-              className="font-cairo font-semibold text-lg mb-4"
+              className="font-cairo font-semibold text-xl mb-5"
               style={{ color: "white" }}
             >
               تواصل معنا
             </h4>
             <p
-              className="body-text"
+              className="body-text text-[1.1rem]"
               style={{ color: "rgba(255,255,255,0.7)" }}
+              dir="ltr"
             >
               0543934454
             </p>
-            {/* Social Icons - بألوانهم الأصلية وتأثير تكبير عند الوقوف عليهم */}
-            <div className="flex gap-4 mt-4 items-center">
+            {/* Social Icons */}
+            <div className="flex gap-5 mt-6 items-center justify-start">
               <a
                 href={siteConfig.whatsappLink}
                 target="_blank"
@@ -160,20 +160,18 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Tier 2 - Copyright (محاذاة للشمال وتاريخ 2012) */}
+        {/* Tier 2 - Copyright (في النص فقط) */}
         <div
-          className="text-left mt-10 pt-6"
-          dir="rtl"
+          className="text-center mt-12 pt-6"
           style={{
             borderTop: "1px solid rgba(255,255,255,0.1)",
-            marginTop: 40,
           }}
         >
           <p
-            className="text-sm"
-            style={{ color: "var(--text-muted)" }}
+            className="text-sm md:text-[0.95rem]"
+            style={{ color: "rgba(255,255,255,0.5)" }}
           >
-            &copy; 2012 مراكز جيهان الفارس. جميع الحقوق محفوظة.
+            &copy;.جميع الحقوق محفوظة لمراكز جيهان الفارس.  2012 
           </p>
         </div>
       </div>

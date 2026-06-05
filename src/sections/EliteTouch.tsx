@@ -77,7 +77,7 @@ export function EliteTouch() {
           
           {/* الجملة الافتتاحية */}
           <p className="text-[1.1rem] md:text-[1.5rem] leading-relaxed mb-3 md:mb-5 font-semibold text-white w-full">
-            و لأن أجمل اللحظات اللي نحتاج نكون بقمة أنوثتنا تجي وإحنا مو مستعدين لها
+            مهما كانت مشكلة حواجبك او شفايفك 
             <span className="inline-block mr-1" style={{ fontFamily: '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif' }}>🥹✨</span>
           </p>
           
@@ -91,14 +91,14 @@ export function EliteTouch() {
             <p className="font-medium text-white text-[1.15rem] md:text-[1.3rem]">
               نامي واصحي وأنتي حلوة <span style={{ fontFamily: '"Segoe UI Emoji", sans-serif' }}>🤍</span>
             </p>
-            <p>سنة ونص حواجب مرتبة</p>
-            <p>وشفايف موردة طبيعي بدون ولا نقطه روج 💋…</p>
+            <p>سنة ونص حواجب مرتبة مرسومة شعرة شعرة </p>
+            <p>وشفايف موردة طبيعي بدون ولا نقطه روج 💋</p>
             
             <p className="mt-2 md:mt-4 font-bold text-[1.2rem] md:text-[1.4rem]" style={{ color: "var(--gold)" }}>
-              الجمال الحقيقي؟
+              أيليت تاتشٍ
             </p>
             <p className="font-medium text-white">
-              إنك تكونين حلوة بدون أي مجهود او تعب يومي<span style={{ fontFamily: '"Segoe UI Emoji", sans-serif' }}>✨</span>
+              باقة واحدة جمال وراحة بال<span style={{ fontFamily: '"Segoe UI Emoji", sans-serif' }}>✨</span>
             </p>
           </div>
           

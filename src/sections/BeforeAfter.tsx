@@ -190,14 +190,16 @@ export function BeforeAfter() {
   return (
     <section id="gallery" className="pt-0 pb-16 md:pt-0 md:pb-24" style={{ background: "var(--cream)" }}>
       <div className="content-max">
-        <div ref={headerRef} className="text-center">
-          <span className="section-label">{galleryContent.label}</span>
-          <h2 className="text-3xl md:text-5xl font-bold mt-2" style={{ color: "var(--text-primary)" }}>
-            {galleryContent.headline}
+        
+        {/* التعديل الجذري في قسم النص هنا */}
+        <div ref={headerRef} className="text-center px-4 mb-8 md:mb-12">
+          <h2 className="text-[1.6rem] md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 leading-relaxed" style={{ color: "var(--text-primary)" }}>
+            ✨ لأن جمالك يستحق الأفضل ✨
           </h2>
-          <p className="text-lg mt-3 mx-auto" style={{ color: "var(--text-muted)", maxWidth: 600 }}>
-            {galleryContent.subtext}
-          </p>
+          <div className="text-[1.05rem] md:text-[1.2rem] mx-auto leading-relaxed flex flex-col gap-1 md:gap-2" style={{ color: "var(--text-muted)", maxWidth: 650 }}>
+            <p className="font-semibold" style={{ color: "var(--gold)" }}>لا تشيلين هم، مع تقنياتنا المبتكرة وفريقنا العالمي</p>
+            <p>ضمان ذهبي بدون شروط على ثبات اللونٍ</p>
+          </div>
         </div>
 
         <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">

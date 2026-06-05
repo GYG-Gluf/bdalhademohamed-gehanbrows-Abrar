@@ -54,7 +54,8 @@ export function ClosingCTA() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative flex flex-col items-center justify-center text-center overflow-hidden"
+      // التعديل هنا: ضفنا hidden md:flex عشان يختفي في الموبايل ويظهر في الشاشات الكبيرة
+      className="relative hidden md:flex flex-col items-center justify-center text-center overflow-hidden"
       style={{
         minHeight: "60vh",
         height: "min(60vh, 700px)",
