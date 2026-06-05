@@ -104,7 +104,7 @@ export function VideoShowcase() {
           {/* الجملة التانية مكملة ليها واخدة إزاحة بسيطة (pr-10) عشان تبدأ مع الكلام مش مع الأيقونة */}
           <div className="w-full mb-6 md:mb-8 text-right pr-10 md:pr-11">
             <p className="text-[1.05rem] md:text-[1.2rem] leading-relaxed font-medium text-right w-full" style={{ color: "rgba(255,255,255,0.85)" }}>
-              واحدة من أول أربعة ادخلو المايكرو بتقنية <span className="font-bold" style={{ color: "var(--gold)" }}>فيبروز</span>
+              واحدة من أول أربعة فنانات ادخلو المايكرو بتقنية <span className="font-bold" style={{ color: "var(--gold)" }}>فيبروز</span>
               <br className="block md:hidden" />
               {" "}للمملكة قبل ثمان سنوات ✨
             </p>
@@ -112,18 +112,6 @@ export function VideoShowcase() {
 
           <div className="flex flex-col gap-5 md:gap-6 items-start w-full">
             
-            {/* التعديل هنا: اللمعة انضافت لكلمة ضمان ذهبي */}
-            <div className="video-feature flex items-start gap-3 w-full">
-              <div className="w-6 h-6 md:w-7 md:h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-1 shadow-[0_0_10px_rgba(212,165,116,0.3)]" style={{ background: "var(--gold)" }}>
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--midnight)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 md:w-4 md:h-4">
-                  <path d="M3 7L6 10L11 4" />
-                </svg>
-              </div>
-              <p className="text-[1.05rem] md:text-[1.2rem] text-right leading-relaxed font-medium" style={{ color: "rgba(255,255,255,0.85)" }}>
-                <span className="font-bold gold-shimmer text-[1.2rem] md:text-[1.3rem]" style={{ color: "var(--gold)" }}>ضمان ذهبي</span> على ثبات اللون
-              </p>
-            </div>
-
             <div className="video-feature flex items-start gap-3 w-full">
               <div className="w-6 h-6 md:w-7 md:h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-1 shadow-[0_0_10px_rgba(212,165,116,0.3)]" style={{ background: "var(--gold)" }}>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--midnight)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 md:w-4 md:h-4">

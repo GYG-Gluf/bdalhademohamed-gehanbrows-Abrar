@@ -78,12 +78,10 @@ export function Hero() {
           {heroContent.subHeadline}
         </p>
 
-        <div ref={ctaRef} className="flex flex-row items-center justify-center gap-3 md:gap-6 mt-5 w-full mx-auto px-1 !max-w-[400px] md:!max-w-[700px]">
-          <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" className="pill-btn pill-btn-primary opacity-0 py-3 px-2 md:py-4 md:px-10 flex-1 md:flex-none text-center whitespace-nowrap !text-[15px] md:!text-[22px]">
+        {/* التعديل هنا: مسحنا الزرار التاني، وخلينا زرار الحجز في النص بمسافات ممتازة */}
+        <div ref={ctaRef} className="flex justify-center mt-6 md:mt-8 w-full mx-auto px-4">
+          <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" className="pill-btn pill-btn-primary opacity-0 py-3 px-10 md:py-4 md:px-14 text-center whitespace-nowrap !text-[16px] md:!text-[22px] w-[80%] sm:w-auto max-w-[300px] md:max-w-none">
             {heroContent.ctaPrimary}
-          </a>
-          <a href="#gallery" onClick={(e) => { e.preventDefault(); document.querySelector("#gallery")?.scrollIntoView({ behavior: "smooth" }); }} className="pill-btn pill-btn-outline opacity-0 py-3 px-2 md:py-4 md:px-10 flex-1 md:flex-none text-center whitespace-nowrap !text-[15px] md:!text-[22px]">
-            {heroContent.ctaSecondary}
           </a>
         </div>
       </div>

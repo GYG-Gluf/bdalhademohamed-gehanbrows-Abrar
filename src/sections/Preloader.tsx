@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 export function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
 
+  // التايمر اللي بيخفي الشاشة بعد 3.5 ثانية
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
@@ -11,18 +12,60 @@ export function Preloader() {
     return () => clearTimeout(timer);
   }, []);
 
+  // التعديل الجذري: شل حركة السكرول نهائياً (مناسب لمكتبة Lenis والموبايل)
+  useEffect(() => {
+    // الدالة دي بتلغي أي محاولة للسكرول سواء بالماوس أو التاتش
+    const preventScroll = (e: Event) => {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    };
+
+    // الدالة دي بتمنع السكرول بالكيبورد (الأسهم والمسطرة)
+    const preventKeyScroll = (e: KeyboardEvent) => {
+      const keys = ["Space", "ArrowUp", "ArrowDown", "PageUp", "PageDown"];
+      if (keys.includes(e.code)) {
+        e.preventDefault();
+      }
+    };
+
+    if (isLoading) {
+      // 1. قفل الـ CSS للموبايل والكمبيوتر
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+      
+      // 2. إيقاف أحداث الماوس واللمس اللي بتشغل مكتبة Lenis
+      window.addEventListener("wheel", preventScroll, { passive: false });
+      window.addEventListener("touchmove", preventScroll, { passive: false });
+      window.addEventListener("keydown", preventKeyScroll, { passive: false });
+    } else {
+      // فك الحظر لما التحميل يخلص
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("wheel", preventScroll);
+      window.removeEventListener("touchmove", preventScroll);
+      window.removeEventListener("keydown", preventKeyScroll);
+    }
+
+    // تنظيف الأحداث (Cleanup)
+    return () => {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("wheel", preventScroll);
+      window.removeEventListener("touchmove", preventScroll);
+      window.removeEventListener("keydown", preventKeyScroll);
+    };
+  }, [isLoading]);
+
   return (
     <div
       className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0a0a0a] transition-opacity duration-1000 ease-in-out ${
         isLoading ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
     >
-      {/* كبرنا المسافة تحت اللوجو عشان تليق مع الحجم الجديد */}
       <div className="mb-12 md:mb-16 relative">
-        {/* كبرنا مدى الإضاءة (blur) عشان تغطي اللوجو وهو كبير */}
         <div className="absolute inset-0 bg-[#c5a880] blur-[60px] md:blur-[80px] opacity-20 rounded-full animate-pulse"></div>
         
-        {/* التعديل الجذري: تكبير مقاس اللوجو بشكل ملحوظ */}
         <img
           src="/images/golden-logo.png" 
           alt="GehanBrows Logo"
@@ -30,19 +73,15 @@ export function Preloader() {
         />
       </div>
 
-      {/* كبرنا المسافات بين السطور عشان القراءة تكون أريح */}
       <div className="text-center space-y-5 md:space-y-6 px-4" dir="rtl">
-        {/* تكبير السطر الأول (الجملة التسويقية الأساسية) */}
         <p className="text-white text-[1.4rem] md:text-[2.2rem] font-bold animate-[fadeInUp_0.5s_ease-out_0.2s_both] leading-relaxed">
            بدون ميكب اصحي من نومك باربي 🥰
         </p>
         
-        {/* تكبير السطر التاني */}
         <p className="text-[#c5a880] text-[1.2rem] md:text-[1.8rem] font-medium animate-[fadeInUp_0.5s_ease-out_0.4s_both]">
           بفضل تقنياتنا المبتكرة وفريقنا العالمى 🇧🇷
         </p>
         
-        {/* تكبير الفروع */}
         <p className="text-gray-400 text-[1.05rem] md:text-[1.3rem] animate-[fadeInUp_0.5s_ease-out_0.8s_both] pt-2">
            الرياض | جدة | الخبر 📍
         </p>

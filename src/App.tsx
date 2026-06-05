@@ -30,8 +30,9 @@ export default function App() {
         <BeforeAfter />
         <VideoShowcase />
         <TrustCelebrities />
-        <Testimonials />
+        {/* التعديل هنا: طلعنا قسم الضمان فوق قسم آراء العملاء */}
         <Warranty />
+        <Testimonials />
         <Branches />
         <ClosingCTA />
       </main>

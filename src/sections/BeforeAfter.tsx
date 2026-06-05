@@ -196,9 +196,14 @@ export function BeforeAfter() {
           <h2 className="text-[1.6rem] md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 leading-relaxed" style={{ color: "var(--text-primary)" }}>
             ✨ لأن جمالك يستحق الأفضل ✨
           </h2>
-          <div className="text-[1.05rem] md:text-[1.2rem] mx-auto leading-relaxed flex flex-col gap-1 md:gap-2" style={{ color: "var(--text-muted)", maxWidth: 650 }}>
-            <p className="font-semibold" style={{ color: "var(--gold)" }}>لا تشيلين هم، مع تقنياتنا المبتكرة وفريقنا العالمي</p>
-            <p>ضمان ذهبي بدون شروط على ثبات اللونٍ</p>
+          
+          <div className="mx-auto flex flex-col gap-2 md:gap-3" style={{ maxWidth: 650 }}>
+            <p className="font-semibold text-[1.1rem] md:text-[1.3rem] leading-relaxed" style={{ color: "var(--gold)" }}>
+              لا تشيلين هم، مع تقنياتنا المبتكرة وفريقنا العالمي
+            </p>
+            <p className="font-bold text-[1.2rem] md:text-[1.5rem] leading-relaxed" style={{ color: "var(--midnight)" }}>
+              ضمان ذهبي بدون شروط على ثبات اللون
+            </p>
           </div>
         </div>
 
