@@ -12,6 +12,18 @@ export function WhatsAppButton() {
         animation: "whatsapp-pulse 2s ease-in-out infinite",
       }}
       aria-label="تواصل واتساب"
+      onClick={() => {
+        // إرسال الإشارة للـ Webhook بمجرد الضغط
+        fetch("https://festive-leopard.pikapod.net/webhook-test/1be29f5e-3ec9-4162-ac3a-6be91006f993", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event: "whatsapp_click",
+            source: "Floating_WhatsApp_Button",
+            timestamp: new Date().toISOString()
+          }),
+        }).catch(err => console.log(err));
+      }}
     >
       <svg
         width="28"
