@@ -3,8 +3,7 @@ export const siteConfig = {
   fullBrand: "مراكز جيهان الفارس",
   tagline: "سحر الجمال البرازيلي في يدك",
   phone: "966543934454",
-  whatsappLink: "https://wa.me/966543934454",
-  social: {
+whatsappLink: "https://wa.me/966543934454?text=أهلين%20يعطيكم%20العافية.%20حابة%20أستفسر%20عن%20تفاصيل%20الحجز.",  social: {
     tiktok: "https://www.tiktok.com/@gehan_brows",
     instagram: "https://www.instagram.com/gehan_brows/",
     snapchat: "https://www.snapchat.com/add/gehan_brows",
