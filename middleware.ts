@@ -8,8 +8,8 @@ export default function middleware(request: Request) {
     return; // بيكمل تحميل الموقع عادي
   }
 
-  // قائمة الدول المسموح ليها تفتح الموقع (شيلنا مصر عشان نختبر الحظر)
-  const allowedCountries = ['SA', 'AE', 'KW', 'BH', 'QA'];
+  // قائمة الدول المسموح ليها تفتح الموقع
+  const allowedCountries = ['SA', 'EG', 'AE', 'KW', 'BH', 'QA'];
 
   if (!allowedCountries.includes(country)) {
     const html = `<!DOCTYPE html>
@@ -41,7 +41,7 @@ export default function middleware(request: Request) {
       </head>
       <body>
         <div class="container">
-          <h1>عذراً، هذا الموقع مخصص للعملاء داخل المملكة العربية السعودية والخليج فقط.</h1>
+          <h1>عذراً، هذا الموقع مخصص للعملاء داخل المملكة العربية السعودية والخليج ومصر فقط.</h1>
         </div>
       </body>
     </html>`;
