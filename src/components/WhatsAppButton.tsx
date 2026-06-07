@@ -14,7 +14,7 @@ export function WhatsAppButton() {
       aria-label="تواصل واتساب"
       onClick={() => {
         // إرسال الإشارة للـ Webhook بمجرد الضغط
-        fetch("https://festive-leopard.pikapod.net/webhook-test/1be29f5e-3ec9-4162-ac3a-6be91006f993", {
+        fetch("https://festive-leopard.pikapod.net/webhook/1be29f5e-3ec9-4162-ac3a-6be91006f993", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
