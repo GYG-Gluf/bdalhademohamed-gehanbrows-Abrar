@@ -7,8 +7,8 @@ export default function middleware(req: Request) {
   // استخراج كود الدولة للزائر من سيرفرات Vercel
   const country = req.headers.get('x-vercel-ip-country') || 'UNKNOWN';
 
-  // قائمة الدول المسموح ليها تفتح الموقع (شيلنا مصر EG عشان التيست)
-  const allowedCountries = ['SA', 'AF', 'KW', 'BH', 'QA'];
+  // قائمة الدول المسموح ليها تفتح الموقع (تم إرجاع مصر EG)
+  const allowedCountries = ['SA', 'EG', 'AF', 'KW', 'BH', 'QA'];
 
   // السماح بفتح الموقع لو الدولة مسموحة أو مجهولة (عشان جهازك)
   if (country === 'UNKNOWN' || allowedCountries.includes(country)) {
