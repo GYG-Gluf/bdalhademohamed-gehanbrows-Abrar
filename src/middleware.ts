@@ -1,16 +1,21 @@
+// تحديد الصفحات اللي هيتطبق عليها الحظر (الموقع بالكامل)
+export const config = {
+  matcher: '/(.*)',
+};
+
 export default function middleware(req: Request) {
   // استخراج كود الدولة للزائر من سيرفرات Vercel
   const country = req.headers.get('x-vercel-ip-country') || 'UNKNOWN';
 
-  // قائمة الدول المسموح ليها تفتح الموقع
+  // قائمة الدول المسموح ليها تفتح الموقع (شيلنا مصر EG عشان التيست)
   const allowedCountries = ['SA', 'AF', 'KW', 'BH', 'QA'];
 
-  // السماح بفتح الموقع أثناء البرمجة على جهازك (localhost) أو لو الدولة مجهولة
+  // السماح بفتح الموقع لو الدولة مسموحة أو مجهولة (عشان جهازك)
   if (country === 'UNKNOWN' || allowedCountries.includes(country)) {
-    return;
+    return; // يكمل عادي ويفتح الموقع
   }
 
-  // لو الزائر مش من الدول المسموحة، نطلعله رسالة الحظر
+  // لو الزائر مش من الدول المسموحة، طلعله رسالة الحظر
   const html = `
     <!DOCTYPE html>
     <html lang="ar" dir="rtl">
@@ -25,7 +30,7 @@ export default function middleware(req: Request) {
     </head>
     <body>
       <div class="container">
-        <h1>عذراً، هذا الموقع مخصص للعملاء داخل المملكة العربية السعودية فقط</h1>
+        <h1>عذراً، هذا الموقع مخصص للعملاء داخل المملكة العربية السعودية فقط.</h1>
       </div>
     </body>
     </html>
