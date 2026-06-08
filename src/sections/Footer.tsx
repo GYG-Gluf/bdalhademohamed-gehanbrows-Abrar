@@ -1,5 +1,6 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { siteConfig, footerContent } from "@/content";
+import { trackWhatsAppClick } from "@/utils/tracking";
 
 function SocialIcon({ type }: { type: "tiktok" | "instagram" | "snapchat" | "whatsapp" }) {
   const icons = {
@@ -124,6 +125,7 @@ export function Footer() {
                 href={siteConfig.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('Footer_Button')}
                 className="transition-transform duration-300 hover:scale-110"
                 aria-label="WhatsApp"
               >

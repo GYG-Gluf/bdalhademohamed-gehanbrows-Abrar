@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { branchesContent, siteConfig } from "@/content";
+import { trackWhatsAppClick } from "@/utils/tracking";
 
 // ترتيب النصوص بشكل متناسق عشان تظهر كلها على سطرين وتدي شكل احترافي
 const myBranches = [
@@ -152,6 +153,7 @@ export function Branches() {
                     href={`https://wa.me/966${branch.phone.replace(/^0+/, "")}?text=${encodeURIComponent(`مرحباً، حابة استفسر عن الحجز في فرع ${branch.city}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick('Branches_Button')}
                     className="inline-flex mt-auto px-6 py-2.5 md:px-8 md:py-3 rounded-full text-sm font-bold transition-all duration-300 hover:bg-[var(--gold)] hover:text-[var(--midnight)] flex items-center justify-center gap-2"
                     style={{
                       border: "1px solid var(--gold)",
@@ -183,6 +185,7 @@ export function Branches() {
             href={siteConfig.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('Branches_Button')}
             className="pill-btn pill-btn-primary mt-4 md:mt-5 text-sm md:text-base"
             style={{ padding: "12px 32px" }}
           >

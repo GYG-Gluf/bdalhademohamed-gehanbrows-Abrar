@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { siteConfig, navLinks } from "@/content";
+import { trackWhatsAppClick } from "@/utils/tracking";
 
 function NavSocialIcon({ type }: { type: "tiktok" | "instagram" | "snapchat" }) {
   const icons = {
@@ -170,6 +171,7 @@ export function Navigation() {
               href={siteConfig.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('Navigation_Button')}
               className="hidden md:inline-flex pill-btn pill-btn-primary text-sm py-2.5 px-7"
             >
               احجزي موعدك
@@ -251,6 +253,7 @@ export function Navigation() {
             href={siteConfig.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('Navigation_Button')}
             className="pill-btn pill-btn-primary mt-8 text-center"
           >
             احجزي موعدك

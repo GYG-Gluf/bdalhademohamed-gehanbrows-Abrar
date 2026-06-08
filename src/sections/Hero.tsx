@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { heroContent, siteConfig } from "@/content";
 import { ShimmerCanvas } from "@/components/ShimmerCanvas";
+import { trackWhatsAppClick } from "@/utils/tracking";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -80,7 +81,7 @@ export function Hero() {
 
         {/* التعديل هنا: مسحنا الزرار التاني، وخلينا زرار الحجز في النص بمسافات ممتازة */}
         <div ref={ctaRef} className="flex justify-center mt-6 md:mt-8 w-full mx-auto px-4">
-          <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" className="pill-btn pill-btn-primary opacity-0 py-3 px-10 md:py-4 md:px-14 text-center whitespace-nowrap !text-[16px] md:!text-[22px] w-[80%] sm:w-auto max-w-[300px] md:max-w-none">
+          <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick('Hero_Button')} className="pill-btn pill-btn-primary opacity-0 py-3 px-10 md:py-4 md:px-14 text-center whitespace-nowrap !text-[16px] md:!text-[22px] w-[80%] sm:w-auto max-w-[300px] md:max-w-none">
             {heroContent.ctaPrimary}
           </a>
         </div>

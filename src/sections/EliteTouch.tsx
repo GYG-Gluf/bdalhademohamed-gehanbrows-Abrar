@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/content";
+import { trackWhatsAppClick } from "@/utils/tracking";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -107,6 +108,7 @@ export function EliteTouch() {
             href={siteConfig.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('EliteTouch_Button')}
             className="inline-flex self-start pill-btn text-base md:text-lg"
             style={{ background: "var(--gold)", color: "var(--midnight)", border: "none" }}
           >

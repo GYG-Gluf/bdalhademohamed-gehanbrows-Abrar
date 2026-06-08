@@ -2,6 +2,7 @@ import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { warrantyContent, siteConfig } from "@/content";
+import { trackWhatsAppClick } from "@/utils/tracking";
 
 // لازم نسجل الـ ScrollTrigger عشان حركة السكرول
 gsap.registerPlugin(ScrollTrigger);
@@ -172,6 +173,7 @@ export function Warranty() {
               href={siteConfig.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('Warranty_Button')}
               className="inline-flex items-center justify-center px-8 md:px-10 py-3 md:py-4 rounded-full font-bold text-base md:text-lg transition-all duration-300 hover:scale-105 hover:-translate-y-1"
               style={{
                 background: "var(--gold)",

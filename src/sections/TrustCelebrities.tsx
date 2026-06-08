@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { trustContent, siteConfig } from "@/content";
+import { trackWhatsAppClick } from "@/utils/tracking";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -175,6 +176,7 @@ export function TrustCelebrities() {
                 href={siteConfig.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('TrustCelebrities_Button')}
                 className="inline-flex items-center justify-start gap-2 mt-7 px-5 py-2.5 rounded-full cursor-pointer transition-transform hover:scale-105"
                 style={{
                   background: "var(--rose-gold)",

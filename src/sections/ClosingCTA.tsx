@@ -2,6 +2,7 @@ import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { closingContent, siteConfig } from "@/content";
+import { trackWhatsAppClick } from "@/utils/tracking";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,6 +96,7 @@ export function ClosingCTA() {
           href={siteConfig.whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackWhatsAppClick('ClosingCTA_Button')}
           className="pill-btn pill-btn-primary mt-10 inline-flex closing-cta"
           style={{ padding: "16px 48px" }}
         >

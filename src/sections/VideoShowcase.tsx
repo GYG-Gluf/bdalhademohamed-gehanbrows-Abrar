@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { videoContent, siteConfig } from "@/content";
+import { trackWhatsAppClick } from "@/utils/tracking";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -137,7 +138,7 @@ export function VideoShowcase() {
           </div>
 
           <div className="flex justify-start w-full mt-10 md:mt-12">
-            <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" className="pill-btn pill-btn-primary inline-flex text-[1.1rem] md:text-xl py-3 md:py-4 px-8 md:px-10">
+            <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick('VideoShowcase_Button')} className="pill-btn pill-btn-primary inline-flex text-[1.1rem] md:text-xl py-3 md:py-4 px-8 md:px-10">
               اعرفي المزيد
             </a>
           </div>
