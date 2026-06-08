@@ -1,4 +1,15 @@
+import ReactGA from "react-ga4";
+
 export function trackWhatsAppClick(sourceName: string) {
+  // 1. إرسال الحدث لجوجل أناليتكس (لصالح الإعلانات والبيكسل)
+  ReactGA.event({
+    category: "WhatsApp_Interactions",
+    action: "click",
+    label: sourceName,
+  });
+  console.log(`GA4 Tracked: ${sourceName}`);
+
+  // 2. إرسال الحدث للويب هوك (لصالح مسارات الأتمتة على n8n)
   const eventId = typeof crypto !== 'undefined' && crypto.randomUUID 
     ? crypto.randomUUID() 
     : Math.random().toString(36).substring(2, 15);
@@ -12,5 +23,5 @@ export function trackWhatsAppClick(sourceName: string) {
       event_id: eventId,
       timestamp: new Date().toISOString()
     }),
-  }).catch(err => console.log(err));
+  }).catch(err => console.log("Webhook Error:", err));
 }
