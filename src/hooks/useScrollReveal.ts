@@ -70,6 +70,7 @@ export function useScrollReveal<T extends HTMLElement>(
     }, ref);
 
     return () => ctx.revert();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return ref;

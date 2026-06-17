@@ -1,6 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { galleryContent } from "@/content";
 
 function BeforeAfterSlider({ beforeSrc, afterSrc, label }: { beforeSrc: string; afterSrc: string; label: string }) {
   const [sliderPos, setSliderPos] = useState(50);
