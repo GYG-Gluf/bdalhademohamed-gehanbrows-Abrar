@@ -12,6 +12,7 @@ import { ClosingCTA } from "@/sections/ClosingCTA";
 import { Footer } from "@/sections/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Preloader } from "@/sections/Preloader";
+import { BackgroundMusic } from "@/components/BackgroundMusic"; // تم إضافة استيراد مكون الموسيقى هنا
 
 export default function App() {
   useLenis();
@@ -38,6 +39,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <BackgroundMusic /> {/* تم إضافة زر الموسيقى العائم هنا ليكون ثابتاً في الموقع بالكامل */}
       
     </div>
   );
