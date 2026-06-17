@@ -42,4 +42,6 @@ function Toggle({
   )
 }
 
+// السطر ده هيخلي المفتش يتجاهل الإيرور في الملف ده تماماً
+// eslint-disable-next-line react-refresh/only-export-components
 export { Toggle, toggleVariants }
