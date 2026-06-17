@@ -8,19 +8,19 @@ const myBranches = [
   {
     city: "الرياض",
     address: "حي الملقا 📌\nطريق الأمير محمد بن سعد بن عبد العزيز",
-    phone: "0543934454",
+    phone: "0566386806",
     image: "/images/riyadh.jpg",
   },
   {
     city: "جدة",
     address: "حي طيبة شارع عبدالرحمن بن حارث 📌\nمقابل كلية جدة العالمية",
-    phone: "0543934454", 
+    phone: "0566386806", 
     image: "/images/jeddah.jpg",
   },
   {
     city: "الخبر",
     address: "طريق الأمير فيصل بن فهد، العليا 📌\nبمول ستي ووك",
-    phone: "0543934454", 
+    phone: "0566386806", 
     image: "/images/khobar.jpg",
   },
 ];

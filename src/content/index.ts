@@ -2,17 +2,17 @@ export const siteConfig = {
   brand: "GehanBrows",
   fullBrand: "مراكز جيهان الفارس",
   tagline: "سحر الجمال البرازيلي في يدك",
-  phone: "966543934454",
-whatsappLink: "https://wa.me/966543934454?text=أهلين%20يعطيكم%20العافية.%20حابة%20أستفسر%20عن%20تفاصيل%20الحجز.",  social: {
+  phone: "966566386806",
+whatsappLink: "https://wa.me/966566386806?text=أهلين%20يعطيكم%20العافية.%20حابة%20أستفسر%20عن%20تفاصيل%20الحجز.",  social: {
     tiktok: "https://www.tiktok.com/@gehan_brows",
     instagram: "https://www.instagram.com/gehan_brows/",
     snapchat: "https://www.snapchat.com/add/gehan_brows",
   },
   branches: [
-    { city: "الرياض", phone: "0543934454" },
-    { city: "جدة", phone: "0543934454" },
-    { city: "الدمام", phone: "0543934454" },
-    { city: "أبها", phone: "0543934454" },
+    { city: "الرياض", phone: "0566386806" },
+    { city: "جدة", phone: "0566386806" },
+    { city: "الدمام", phone: "0566386806" },
+    { city: "أبها", phone: "0566386806" },
   ],
   celebrities: ["برار", "بدور", "رغد البراهيم", "نوف الأحمرى", "بشاير الشهري"],
 };

@@ -117,7 +117,7 @@ export function Footer() {
               style={{ color: "rgba(255,255,255,0.7)" }}
               dir="ltr"
             >
-              0543934454
+              0566386806
             </p>
             {/* Social Icons */}
             <div className="flex gap-5 mt-6 items-center justify-start">
