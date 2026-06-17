@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { testimonialsContent } from "@/content";
 
 export function Testimonials() {
   // 1. استدعاء الأنيميشن

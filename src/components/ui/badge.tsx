@@ -44,5 +44,5 @@ function Badge({
 }
 
 // السطر ده هيخلي المفتش يتجاهل الإيرور في الملف ده تماماً
-// eslint-disable-next-line react-refresh/only-export-components
+ 
 export { Badge, badgeVariants }
