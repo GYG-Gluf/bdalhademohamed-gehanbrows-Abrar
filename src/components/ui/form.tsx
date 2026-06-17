@@ -99,7 +99,7 @@ function FormLabel({
       data-error={!!error}
       className={cn("data-[error=true]:text-destructive", className)}
       htmlFor={formItemId}
-      {...props}
+      {...props} 
     />
   )
 }
@@ -155,6 +155,7 @@ function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/* eslint-disable react-refresh/only-export-components */
 export {
   useFormField,
   Form,
