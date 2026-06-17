@@ -11,18 +11,15 @@ import { Branches } from "@/sections/Branches";
 import { ClosingCTA } from "@/sections/ClosingCTA";
 import { Footer } from "@/sections/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { Preloader } from "@/sections/Preloader";
-import { BackgroundMusic } from "@/components/BackgroundMusic"; // تم إضافة استيراد مكون الموسيقى هنا
+import { BackgroundMusic } from "@/components/BackgroundMusic"; 
 
 export default function App() {
   useLenis();
 
   return (
-    // التعديل الجذري هنا: غلفنا الموقع كله في الصندوق ده عشان نمنع أي عومان يمين وشمال نهائياً
     <div className="relative w-full max-w-[100vw] overflow-x-hidden">
       
-      {/* شاشة التحميل هتشتغل أول حاجة وتغطي الموقع لمدة 3 ثواني */}
-      <Preloader />
+      {/* شيلنا شاشة التحميل (Preloader) من هنا عشان الموقع يفتح فوراً */}
       
       <Navigation />
       <main>
@@ -31,7 +28,6 @@ export default function App() {
         <BeforeAfter />
         <VideoShowcase />
         <TrustCelebrities />
-        {/* التعديل هنا: طلعنا قسم الضمان فوق قسم آراء العملاء */}
         <Warranty />
         <Testimonials />
         <Branches />
@@ -39,7 +35,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
-      <BackgroundMusic /> {/* تم إضافة زر الموسيقى العائم هنا ليكون ثابتاً في الموقع بالكامل */}
+      <BackgroundMusic /> 
       
     </div>
   );
